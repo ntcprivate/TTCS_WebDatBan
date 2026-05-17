@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${restaurant.name}">Chi tiết nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/restaurant.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main>
+
+    <!-- 1. ẢNH + THÔNG TIN ĐẶT BÀN -->
+    <section class="detail-hero">
+        <div class="container">
+
+            <img th:src="@{'/uploads/restaurants/' + ${restaurant.image}}"
+                 alt="Ảnh nhà hàng">
+
+            <div class="detail-info">
+                <h1 th:text="${restaurant.name}">Tên nhà hàng</h1>
+
+                <div class="detail-meta detail-meta-list">
+                    <div class="detail-meta-item">
+                        <strong>Địa chỉ:</strong>
+                        <span th:text="${restaurant.address}"></span>
+                    </div>
+
+                    <div class="detail-meta-item">
+                        <strong>Loại ẩm thực:</strong>
+                        <span th:text="${restaurant.cuisineType}">BBQ</span>
+                    </div>
+
+                    <div class="detail-meta-item">
+                        <strong>Mô hình phục vụ:</strong>
+                        <span th:text="${restaurant.serviceType}">Sân vườn</span>
+                    </div>
+
+                    <div class="detail-meta-item">
+                        <strong>Khoảng giá:</strong>
+                        <span th:text="${restaurant.priceRange}">300k - 500k</span>
+                    </div>
+
+                    <div class="detail-meta-item">
+                        <strong>Giờ mở cửa:</strong>
+                        <span th:text="${restaurant.openingHours}">10:00 - 23:00</span>
+                    </div>
+
+                    <div class="detail-meta-item">
+                        <strong>Sức chứa:</strong>
+                        <span th:text="${restaurant.capacity} + ' khách'">120 khách</span>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <a th:href="@{'/restaurants/' + ${restaurant.id} + '/booking'}"
+                       class="btn btn-primary">
+                        Đặt bàn ngay
+                    </a>
+
+                    <a href="/restaurants" class="btn btn-outline">
+                        Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. MÔ TẢ NHÀ HÀNG -->
+    <section class="restaurant-description-section">
+        <div class="container">
+            <div class="restaurant-description-box">
+                <h2>Giới thiệu nhà hàng</h2>
+                <p th:text="${restaurant.description}">
+                    Mô tả nhà hàng
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VIDEO GIỚI THIỆU -->
+    <section class="restaurant-video-section"
+             th:if="${restaurant.videoUrl != null && !restaurant.videoUrl.isBlank()}">
+
+        <h2>Video giới thiệu nhà hàng</h2>
+
+        <div class="restaurant-video-box">
+            <iframe th:src="${restaurant.videoUrl}"
+                    title="Video giới thiệu nhà hàng"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+    </section>
+
+    <!-- 4. MÓN ĂN -->
+    <section class="restaurant-foods">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Món ăn của nhà hàng</h2>
+            </div>
+
+            <div class="food-grid">
+                <div class="food-card" th:each="food : ${foods}">
+                    <img th:src="@{'/uploads/foods/' + ${food.image}}"
+                         alt="Ảnh món ăn">
+
+                    <div class="food-info">
+                        <h3 th:text="${food.name}">Tên món</h3>
+
+                        <p th:text="${food.description}">
+                            Mô tả
+                        </p>
+
+                        <strong th:text="${#numbers.formatInteger(food.price, 0, 'POINT')} + 'đ'">
+                            250.000đ
+                        </strong>
+
+                        <a th:href="@{/restaurants/{restaurantId}/booking(
+                                restaurantId=${restaurant.id},
+                                foodId=${food.id})}"
+                           class="btn btn-primary">
+                            Đặt món
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

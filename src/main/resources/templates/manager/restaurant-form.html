@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Đăng ký nhà hàng</h1>
+            <p>Thêm nhà hàng mới vào tài khoản quản lý của bạn.</p>
+        </div>
+
+        <div class="manager-form-wrapper">
+            <form th:action="@{/manager/restaurants/create}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="manager-form">
+
+                <div class="form-group">
+                    <label>Tên nhà hàng</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Thành phố</label>
+                    <select name="city" required>
+                        <option value="">Chọn thành phố</option>
+                        <option value="Hà Nội">Hà Nội</option>
+                        <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                        <option value="Cần Thơ">Cần Thơ</option>
+                        <option value="Hải Phòng">Hải Phòng</option>
+                        <option value="Bắc Ninh">Bắc Ninh</option>
+                        <option value="Lạng Sơn">Lạng Sơn</option>
+                        <option value="Nam Định">Nam Định</option>
+                        <option value="Đà Nẵng">Đà Nẵng</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" name="address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Loại ẩm thực</label>
+                    <select name="cuisineType" required>
+                        <option value="">Chọn loại ẩm thực</option>
+                        <option value="Lẩu">Lẩu</option>
+                        <option value="BBQ">BBQ</option>
+                        <option value="Hải sản">Hải sản</option>
+                        <option value="Buffet">Buffet</option>
+                        <option value="Nhà hàng chay">Nhà hàng chay</option>
+                        <option value="Pizza">Pizza</option>
+                        <option value="Món Âu">Món Âu</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Loại hình phục vụ</label>
+                    <select name="serviceType" required>
+                        <option value="">Chọn mô hình phục vụ</option>
+                        <option value="Gia đình">Gia đình</option>
+                        <option value="Băng chuyền">Băng chuyền</option>
+                        <option value="Tự phục vụ">Tự phục vụ</option>
+                        <option value="Cao cấp">Cao cấp</option>
+                        <option value="Sân vườn">Sân vườn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Giờ mở cửa</label>
+
+                    <div class="time-range">
+                        <input type="time" name="openTime" required>
+
+                        <span class="time-separator">→</span>
+
+                        <input type="time" name="closeTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Khoảng giá</label>
+                    <select name="priceRange" required>
+                        <option value="">Chọn khoảng giá</option>
+                        <option value="50k - 100k">50k - 100k</option>
+                        <option value="100k - 200k">100k - 200k</option>
+                        <option value="200k - 300k">200k - 300k</option>
+                        <option value="300k - 400k">300k - 400k</option>
+                        <option value="400k - 500k">400k - 500k</option>
+                        <option value="500k+">500k+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Sức chứa</label>
+                    <input type="number" name="capacity" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh nhà hàng</label>
+                    <div class="custom-file-upload">
+
+                        <label for="imageFile" class="file-upload-btn">
+                            Chọn ảnh nhà hàng
+                        </label>
+
+                        <span id="file-name">
+                        Chưa có ảnh nào được chọn, vui lòng chọn ảnh
+                </span>
+
+                        <input type="file"
+                               id="imageFile"
+                               name="imageFile"
+                               accept="image/*">
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tên chủ nhà hàng</label>
+                    <input type="text"
+                           name="ownerName"
+                           th:value="${currentUser.fullName}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại chủ nhà hàng</label>
+                    <input type="text"
+                           name="contactPhone"
+                           th:value="${currentUser.phone}"
+                           readonly>
+                </div>
+                <div class="form-group">
+                    <label>Email chủ nhà hàng</label>
+                    <input type="email"
+                           name="ownerEmail"
+                           th:value="${currentUser.email}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea name="description" rows="5"></textarea>
+                </div>
+                <div class="manager-form-actions">
+                    <a href="/manager/restaurants" class="btn btn-outline">Quay lại</a>
+                    <button type="submit" class="btn btn-primary">Lưu nhà hàng</button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+<script>
+    const imageInput = document.getElementById("imageFile");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+        } else {
+            fileName.textContent = "Chưa chọn ảnh";
+        }
+
+    });
+</script>
+</body>
+</html>

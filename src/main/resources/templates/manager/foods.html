@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý món ăn</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Quản lý món ăn</h1>
+            <p>
+                Nhà hàng:
+                <strong th:text="${restaurant.name}">Tên nhà hàng</strong>
+            </p>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <a href="/manager/restaurants" class="btn btn-outline">Quay lại nhà hàng</a>
+
+            <a th:href="@{'/manager/restaurants/' + ${restaurant.id} + '/foods/create'}"
+               class="btn btn-primary">
+                Thêm món ăn
+            </a>
+        </div>
+
+        <div class="manager-food-grid">
+
+            <div class="manager-food-card" th:each="food : ${foods}">
+
+                <img th:src="@{'/uploads/foods/' + ${food.image}}"
+                     alt="Ảnh món ăn">
+
+                <div class="manager-food-body">
+                    <h3 th:text="${food.name}">Tên món</h3>
+
+                    <p th:text="${food.description}">
+                        Mô tả món ăn
+                    </p>
+
+                    <p>
+                        <strong>Giá:</strong>
+                        <span th:text="${#numbers.formatInteger(food.price, 0, 'POINT')} + 'đ'">
+                            0đ
+                        </span>
+                    </p>
+
+                    <div class="manager-card-actions">
+
+                        <a th:href="@{'/manager/restaurants/' + ${restaurant.id} + '/foods/' + ${food.id} + '/edit'}"
+                           class="btn btn-outline">
+                            Sửa
+                        </a>
+
+                        <form th:action="@{'/manager/restaurants/' + ${restaurant.id} + '/foods/' + ${food.id} + '/delete'}"
+                              method="post"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    class="btn btn-outline"
+                                    onclick="return confirm('Bạn có chắc muốn xóa món ăn này không?')">
+                                Xóa
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p th:if="${foods == null || #lists.isEmpty(foods)}">
+            Nhà hàng này chưa có món ăn nào.
+        </p>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

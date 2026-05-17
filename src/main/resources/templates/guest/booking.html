@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt chỗ</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="booking-page">
+    <div class="container">
+
+        <div class="booking-header">
+            <h1>Đặt chỗ nhà hàng</h1>
+            <p th:text="${restaurant.name}">Tên nhà hàng</p>
+        </div>
+
+        <form class="booking-form"
+              method="post"
+              th:action="@{'/restaurants/' + ${restaurant.id} + '/booking'}">
+
+            <div class="booking-grid">
+
+                <!-- LEFT -->
+                <div class="booking-left">
+
+                    <h2>Thông tin khách hàng</h2>
+
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <input type="text"
+                               name="customerName"
+                               th:value="${currentUser != null ? currentUser.fullName : ''}"
+                               th:readonly="${currentUser != null}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="text"
+                               name="customerPhone"
+                               th:value="${currentUser != null ? currentUser.phone : ''}"
+                               th:readonly="${currentUser != null}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email"
+                               name="customerEmail"
+                               th:value="${currentUser != null && currentUser.email != null ? currentUser.email : ''}"
+                               th:readonly="${currentUser != null && currentUser.email != null}"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Ngày đặt bàn</label>
+                            <input type="date" id="bookingDate" name="bookingDate" required>
+                            <small id="dateError" style="color:#c62828; display:none;">
+                                Không thể đặt ngày trong quá khứ
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Giờ đặt bàn</label>
+                            <input type="time" id="bookingTime" name="bookingTime" required>
+                            <small id="timeError" style="color:#c62828; display:none;">
+                                Không thể đặt giờ đã qua
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số lượng người</label>
+                        <input type="number"
+                               name="numberOfPeople"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ghi chú</label>
+                        <textarea name="note" rows="4"></textarea>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="booking-right">
+
+                    <h2>Chọn món ăn</h2>
+
+                    <div class="booking-food"
+                         th:each="food : ${foods}">
+
+                        <img th:src="@{'/uploads/foods/' + ${food.image}}"
+                             alt="Ảnh món ăn">
+
+                        <div>
+
+                            <h3 th:text="${food.name}">
+                                Tên món
+                            </h3>
+
+                            <p th:text="${food.description}">
+                                Mô tả
+                            </p>
+
+                            <strong
+                                    th:text="${#numbers.formatInteger(food.price, 0, 'POINT')} + 'đ'">
+                                250.000đ
+                            </strong>
+
+                            <label>Số lượng</label>
+
+                            <input type="hidden"
+                                   name="foodIds"
+                                   th:value="${food.id}">
+
+                            <input type="number"
+                                   name="quantities"
+                                   min="0"
+                                   value="0">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="booking-submit">
+                <button type="submit"
+                        class="btn btn-primary">
+                    Thanh toán
+                </button>
+            </div>
+            <div th:if="${error}" class="auth-error" th:text="${error}"></div>
+        </form>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+<script>
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingTime = document.getElementById("bookingTime");
+    const dateError = document.getElementById("dateError");
+    const timeError = document.getElementById("timeError");
+
+    const today = new Date();
+    const todayText = today.toISOString().split("T")[0];
+
+    bookingDate.setAttribute("min", todayText);
+
+    function validateDateTime() {
+        let valid = true;
+
+        dateError.style.display = "none";
+        timeError.style.display = "none";
+
+        if (bookingDate.value && bookingDate.value < todayText) {
+            dateError.style.display = "block";
+            bookingDate.value = "";
+            valid = false;
+        }
+
+        if (bookingDate.value === todayText && bookingTime.value) {
+            const nowHour = String(today.getHours()).padStart(2, "0");
+            const nowMinute = String(today.getMinutes()).padStart(2, "0");
+            const nowTime = nowHour + ":" + nowMinute;
+
+            if (bookingTime.value < nowTime) {
+                timeError.style.display = "block";
+                bookingTime.value = "";
+                valid = false;
+            }
+        }
+
+        return valid;
+    }
+
+    bookingDate.addEventListener("change", validateDateTime);
+    bookingTime.addEventListener("change", validateDateTime);
+
+    document.querySelector(".booking-form").addEventListener("submit", function (e) {
+        if (!validateDateTime()) {
+            e.preventDefault();
+        }
+    });
+</script>
+</body>
+</html>

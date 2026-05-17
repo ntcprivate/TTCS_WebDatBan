@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý booking</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Admin - Quản lý booking</h1>
+            <p>Danh sách tất cả đơn đặt bàn trong hệ thống.</p>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <a href="/admin/dashboard" class="btn btn-outline">Quay lại dashboard</a>
+        </div>
+
+        <div class="manager-table-card">
+            <div class="manager-table-scroll">
+                <table class="manager-table">
+                    <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Khách hàng</th>
+                        <th>SĐT</th>
+                        <th>Nhà hàng</th>
+                        <th>Ngày</th>
+                        <th>Giờ</th>
+                        <th>Người</th>
+                        <th>Tổng tiền</th>
+                        <th>Món ăn</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td th:text="${booking.id}">1</td>
+
+                        <td th:text="${booking.customerName}">Chung</td>
+
+                        <td th:text="${booking.customerPhone}">0123456789</td>
+
+                        <td th:text="${booking.restaurant != null ? booking.restaurant.name : 'Không có'}">
+                            Nhà hàng
+                        </td>
+
+                        <td th:text="${booking.bookingDate}">2026-05-15</td>
+
+                        <td th:text="${booking.bookingTime}">18:30</td>
+
+                        <td th:text="${booking.numberOfPeople}">2</td>
+
+                        <td th:text="${booking.totalAmount != null ? #numbers.formatDecimal(booking.totalAmount, 0, 'COMMA', 0, 'POINT') + 'đ' : '0đ'}">
+                            0đ
+                        </td>
+
+                        <td>
+    <span th:if="${booking.items == null || #lists.isEmpty(booking.items)}">
+        Không chọn món
+    </span>
+
+                            <span th:each="item, iterStat : ${booking.items}"
+                                  th:if="${booking.items != null && !#lists.isEmpty(booking.items)}">
+        <span th:text="${item.food.name + ' x ' + item.quantity}"></span>
+        <span th:if="${!iterStat.last}">, </span>
+    </span>
+                        </td>
+
+                        <td>
+    <span class="status-badge status-pending"
+          th:if="${booking.status == 'Chờ xác nhận'}">
+        Chờ xác nhận
+    </span>
+
+                            <span class="status-badge status-confirmed"
+                                  th:if="${booking.status == 'Đã xác nhận'}">
+        Đã xác nhận
+    </span>
+
+                            <span class="status-badge status-cancelled"
+                                  th:if="${booking.status == 'Đã hủy'}">
+        Đã hủy
+    </span>
+
+                            <span class="status-badge status-rejected"
+                                  th:if="${booking.status == 'Đã từ chối'}">
+        Đã từ chối
+    </span>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${bookings == null || #lists.isEmpty(bookings)}">
+                        <td colspan="10">Chưa có đơn đặt bàn nào.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

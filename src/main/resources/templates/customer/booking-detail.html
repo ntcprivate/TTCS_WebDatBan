@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đặt bàn</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Chi tiết đặt bàn</h1>
+            <p>
+                Mã booking:
+                <strong th:text="${booking.id}">1</strong>
+            </p>
+        </div>
+
+        <div class="booking-table-wrap" style="padding: 28px;">
+
+            <h2 th:text="${booking.restaurant.name}">Tên nhà hàng</h2>
+
+            <p>
+                <strong>Khách hàng:</strong>
+                <span th:text="${booking.customerName}"></span>
+            </p>
+
+            <p>
+                <strong>Số điện thoại:</strong>
+                <span th:text="${booking.customerPhone}"></span>
+            </p>
+
+            <p>
+                <strong>Ngày đặt:</strong>
+                <span th:text="${booking.bookingDate}"></span>
+            </p>
+
+            <p>
+                <strong>Giờ đặt:</strong>
+                <span th:text="${booking.bookingTime}"></span>
+            </p>
+
+            <p>
+                <strong>Số lượng người:</strong>
+                <span th:text="${booking.numberOfPeople}"></span>
+            </p>
+
+            <p>
+                <strong>Trạng thái:</strong>
+                <span class="status-badge"
+                      th:classappend="${booking.status == 'Đã xác nhận'} ? ' status-confirmed' :
+                (${booking.status == 'Đã từ chối'} ? ' status-rejected' :
+                (${booking.status == 'Đã hủy'} ? ' status-cancelled' : ' status-pending'))"
+                      th:text="${booking.status}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Ghi chú:</strong>
+                <span th:text="${booking.note != null && !booking.note.isBlank() ? booking.note : 'Không có'}"></span>
+            </p>
+
+            <hr style="margin: 24px 0;">
+
+            <h3>Món ăn đã chọn</h3>
+
+            <table class="booking-table">
+                <thead>
+                <tr>
+                    <th>Món ăn</th>
+                    <th>Số lượng</th>
+                    <th>Giá</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="item : ${booking.items}">
+                    <td th:text="${item.food.name}">Tên món</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td th:text="${#numbers.formatInteger(item.price, 0, 'POINT')} + 'đ'">0đ</td>
+                </tr>
+
+                <tr th:if="${booking.items == null || #lists.isEmpty(booking.items)}">
+                    <td colspan="3">Không chọn món trước.</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h2 style="margin-top: 24px;">
+                Tổng tiền:
+                <span th:text="${booking.totalAmount != null ? #numbers.formatInteger(booking.totalAmount, 0, 'POINT') + 'đ' : '0đ'}"></span>
+            </h2>
+
+            <div style="margin-top: 24px;">
+                <form th:if="${booking.status == 'Chờ xác nhận'}"
+                      th:action="@{'/customer/bookings/' + ${booking.id} + '/cancel'}"
+                      method="post"
+                      style="display:inline; margin-left: 10px;">
+
+                    <button type="submit"
+                            class="btn btn-outline"
+                            onclick="return confirm('Bạn có chắc muốn hủy đơn đặt bàn này không?')">
+                        Hủy booking
+                    </button>
+
+                </form>
+                <a href="/customer/bookings" class="btn btn-outline">
+                    Quay lại lịch sử
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

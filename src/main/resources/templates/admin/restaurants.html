@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page admin-wide-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Admin - Quản lý nhà hàng</h1>
+            <p>Danh sách tất cả nhà hàng trong hệ thống.</p>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <a href="/admin/dashboard" class="btn btn-outline">
+                Quay lại dashboard
+            </a>
+        </div>
+
+        <div class="manager-table-card">
+            <div class="manager-table-scroll">
+
+                <table class="manager-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ảnh</th>
+                        <th>Tên nhà hàng</th>
+                        <th>Thành phố</th>
+                        <th>Địa chỉ</th>
+                        <th>Manager phone</th>
+                        <th>Giờ mở cửa</th>
+                        <th>Khoảng giá</th>
+                        <th>Sức chứa</th>
+                        <th>Ưu đãi</th>
+                        <th>Quản trị viên</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="restaurant : ${restaurants}">
+
+                        <td th:text="${restaurant.id}">1</td>
+
+                        <td>
+                            <img th:src="@{'/uploads/restaurants/' + ${restaurant.image}}"
+                                 alt="Ảnh nhà hàng"
+                                 style="
+                                     width:90px;
+                                     height:60px;
+                                     object-fit:cover;
+                                     border-radius:10px;
+                                 ">
+                        </td>
+
+                        <td th:text="${restaurant.name}">
+                            Tên nhà hàng
+                        </td>
+
+                        <td th:text="${restaurant.city}">
+                            Hà Nội
+                        </td>
+
+                        <td th:text="${restaurant.address}">
+                            Địa chỉ
+                        </td>
+
+                        <td th:text="${restaurant.managerPhone}">
+                            0123456789
+                        </td>
+
+                        <td th:text="${restaurant.openingHours}">
+                            09:00 - 22:00
+                        </td>
+
+                        <td th:text="${restaurant.priceRange}">
+                            100k - 300k
+                        </td>
+
+                        <td th:text="${restaurant.capacity}">
+                            80
+                        </td>
+
+                        <!-- Ưu đãi -->
+                        <td>
+
+                            <span class="status-badge status-confirmed"
+                                  th:if="${restaurant.featured == true}">
+                                Ưu đãi
+                            </span>
+
+                            <span class="status-badge status-cancelled"
+                                  th:if="${restaurant.featured == false || restaurant.featured == null}">
+                                Không ưu đãi
+                            </span>
+
+                        </td>
+
+                        <!-- Trạng thái quản trị -->
+                        <td>
+
+                            <span class="status-badge status-confirmed"
+                                  th:if="${restaurant.locked == false || restaurant.locked == null}">
+                                Đã mở
+                            </span>
+
+                            <span class="status-badge status-rejected"
+                                  th:if="${restaurant.locked == true}">
+                                Đã khóa
+                            </span>
+
+                        </td>
+
+                        <!-- Thao tác -->
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <!-- Khóa / Mở -->
+                                <form th:action="@{'/admin/restaurants/' + ${restaurant.id} + '/toggle-locked'}"
+                                      method="post">
+
+                                    <button class="btn-reject"
+                                            type="submit"
+                                            th:text="${restaurant.locked == true ? 'Mở nhà hàng' : 'Khóa nhà hàng'}">
+
+                                        Khóa nhà hàng
+
+                                    </button>
+
+                                </form>
+
+                                <!-- Ưu đãi -->
+                                <form th:action="@{'/admin/restaurants/' + ${restaurant.id} + '/toggle-featured'}"
+                                      method="post">
+
+                                    <button class="btn-confirm"
+                                            type="submit"
+                                            th:text="${restaurant.featured == true ? 'Bỏ ưu đãi' : 'Đưa lên ưu đãi'}">
+
+                                        Đưa lên ưu đãi
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${restaurants == null || #lists.isEmpty(restaurants)}">
+
+                        <td colspan="12">
+                            Chưa có nhà hàng nào.
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Món ăn</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1 th:text="${food.id == null ? 'Thêm món ăn' : 'Sửa món ăn'}">
+                Thêm món ăn
+            </h1>
+
+            <p>
+                Nhà hàng:
+                <strong th:text="${restaurant.name}">Tên nhà hàng</strong>
+            </p>
+        </div>
+
+        <div class="manager-form-wrapper">
+
+            <form th:action="${food.id == null}
+                            ? @{'/manager/restaurants/' + ${restaurant.id} + '/foods/create'}
+                            : @{'/manager/restaurants/' + ${restaurant.id} + '/foods/' + ${food.id} + '/edit'}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="manager-form">
+
+                <div class="form-group">
+                    <label>Tên món ăn</label>
+
+                    <input type="text"
+                           name="name"
+                           th:value="${food.name}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Giá</label>
+
+                    <input type="number"
+                           name="price"
+                           th:value="${food.price}"
+                           min="0"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh món ăn</label>
+
+                    <div class="custom-file-upload">
+
+                        <span id="file-name">
+                            <span th:if="${food.image != null and !#strings.isEmpty(food.image)}"
+                                  th:text="${food.image}">
+                                Chưa chọn ảnh
+                            </span>
+
+                            <span th:if="${food.image == null or #strings.isEmpty(food.image)}">
+                                Chưa chọn ảnh
+                            </span>
+                        </span>
+
+                        <label for="imageFile" class="file-upload-btn">
+                            Chọn ảnh món ăn
+                        </label>
+
+                        <input type="file"
+                               id="imageFile"
+                               name="imageFile"
+                               accept="image/*">
+                    </div>
+
+                    <small th:if="${food.id != null}">
+                        Nếu không chọn ảnh mới, hệ thống sẽ giữ nguyên ảnh cũ.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả</label>
+
+                    <textarea name="description"
+                              rows="5"
+                              th:text="${food.description}"></textarea>
+                </div>
+
+                <div class="manager-form-actions">
+
+                    <a th:href="@{'/manager/restaurants/' + ${restaurant.id} + '/foods'}"
+                       class="btn btn-outline">
+                        Quay lại
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Lưu
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+<script>
+    const imageInput = document.getElementById("imageFile");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+        } else {
+            fileName.textContent = "Chưa chọn ảnh";
+        }
+    });
+</script>
+
+</body>
+</html>

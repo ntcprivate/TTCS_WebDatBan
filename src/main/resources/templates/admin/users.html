@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý tài khoản</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Admin - Quản lý tài khoản</h1>
+            <p>Danh sách tài khoản trong hệ thống.</p>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <a href="/admin/dashboard" class="btn btn-outline">Quay lại dashboard</a>
+        </div>
+
+        <div class="admin-user-grid">
+
+            <div class="admin-user-card" th:each="user : ${users}">
+
+                <div class="admin-user-top">
+                    <h2 th:text="${user.fullName}">Tên người dùng</h2>
+
+                    <span class="status-badge status-confirmed"
+                          th:if="${user.locked == false}">
+                        Đang hoạt động
+                    </span>
+
+                    <span class="status-badge status-rejected"
+                          th:if="${user.locked == true}">
+                        Đã khóa
+                    </span>
+                </div>
+
+                <p>
+                    <strong>Số điện thoại:</strong>
+                    <span th:text="${user.phone}">0123456789</span>
+                </p>
+
+                <p>
+                    <strong>Vai trò:</strong>
+                    <span th:text="${user.role}">CUSTOMER</span>
+                </p>
+
+                <p th:if="${user.role.name() == 'ADMIN' || user.role.name() == 'MANAGER'}">
+                    <strong>Gmail:</strong>
+                    <span th:text="${user.email}">email@gmail.com</span>
+                </p>
+
+                <div th:if="${user.phone == currentPhone}">
+                    <span class="status-badge status-cancelled">
+                        Tài khoản hiện tại
+                    </span>
+                </div>
+
+                <form th:if="${user.phone != currentPhone}"
+                      th:action="@{'/admin/users/' + ${user.id} + '/toggle-lock'}"
+                      method="post"
+                      style="margin-top: 18px;">
+
+                    <button type="submit"
+                            class="btn-reject"
+                            th:text="${user.locked == true ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}"
+                            onclick="return confirm('Bạn có chắc muốn đổi trạng thái tài khoản này không?')">
+                        Khóa tài khoản
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

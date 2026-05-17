@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đặt bàn</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Quản lý đặt bàn</h1>
+            <p>Danh sách đơn đặt bàn của khách hàng.</p>
+        </div>
+
+        <form method="get"
+              th:action="@{/manager/bookings}"
+              class="booking-filter">
+
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="text"
+                       name="phone"
+                       th:value="${phone}"
+                       placeholder="Nhập SĐT khách">
+            </div>
+
+            <div class="form-group">
+                <label>Trạng thái</label>
+                <select name="status">
+                    <option value="" th:selected="${status == ''}">Tất cả</option>
+                    <option value="Chờ xác nhận" th:selected="${status == 'Chờ xác nhận'}">Chờ xác nhận</option>
+                    <option value="Đã xác nhận" th:selected="${status == 'Đã xác nhận'}">Đã xác nhận</option>
+                    <option value="Đã hoàn thành" th:selected="${status == 'Đã hoàn thành'}">Đã hoàn thành</option>
+                    <option value="Đã từ chối" th:selected="${status == 'Đã từ chối'}">Đã từ chối</option>
+                    <option value="Đã hủy" th:selected="${status == 'Đã hủy'}">Đã hủy</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ngày đặt</label>
+                <input type="date"
+                       name="date"
+                       th:value="${date}">
+            </div>
+
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-primary">
+                    Tìm kiếm
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <a href="/manager/bookings" class="btn btn-outline">
+                    Xóa lọc
+                </a>
+            </div>
+
+        </form>
+
+        <div class="booking-table-wrap">
+            <table class="booking-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Khách hàng</th>
+                    <th>SĐT</th>
+                    <th>Nhà hàng</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Người</th>
+                    <th>Tổng tiền</th>
+                    <th>Món ăn</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}">1</td>
+                    <td th:text="${booking.customerName}">Tên khách</td>
+                    <td th:text="${booking.customerPhone}">SĐT</td>
+                    <td th:text="${booking.restaurant != null ? booking.restaurant.name : 'Không có'}">Nhà hàng</td>
+                    <td th:text="${booking.bookingDate}">Ngày</td>
+                    <td th:text="${booking.bookingTime}">Giờ</td>
+                    <td th:text="${booking.numberOfPeople}">2</td>
+                    <td th:text="${booking.totalAmount != null ? #numbers.formatInteger(booking.totalAmount, 0, 'POINT') + 'đ' : '0đ'}">0đ</td>
+
+                    <td>
+                        <div th:if="${booking.items == null || #lists.isEmpty(booking.items)}">
+                            Không chọn món
+                        </div>
+
+                        <div th:if="${booking.items != null && !#lists.isEmpty(booking.items)}">
+                            <div th:each="item : ${booking.items}">
+                                <span th:text="${item.food.name}">Tên món</span>
+                                x
+                                <strong th:text="${item.quantity}">1</strong>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="status-badge"
+                              th:classappend="${booking.status == 'Đã xác nhận'} ? ' status-confirmed' :
+                                              (${booking.status == 'Đã hoàn thành'} ? ' status-completed' :
+                                              (${booking.status == 'Đã từ chối'} ? ' status-rejected' :
+                                              (${booking.status == 'Đã hủy'} ? ' status-cancelled' : ' status-pending')))"
+                              th:text="${booking.status}">
+                            Chờ xác nhận
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons" th:if="${booking.status == 'Chờ xác nhận'}">
+
+                            <form th:action="@{'/manager/bookings/' + ${booking.id} + '/confirm'}"
+                                  method="post">
+                                <button type="submit" class="btn-confirm">
+                                    Xác nhận
+                                </button>
+                            </form>
+
+                            <form th:action="@{'/manager/bookings/' + ${booking.id} + '/reject'}"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn-reject"
+                                        onclick="return confirm('Bạn có chắc muốn từ chối đơn này không?')">
+                                    Từ chối
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <div class="action-buttons" th:if="${booking.status == 'Đã xác nhận'}">
+
+                            <form th:action="@{'/manager/bookings/' + ${booking.id} + '/complete'}"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn-complete"
+                                        onclick="return confirm('Xác nhận đơn này đã hoàn thành?')">
+                                    Hoàn thành
+                                </button>
+                            </form>
+
+                            <form th:action="@{'/manager/bookings/' + ${booking.id} + '/cancel'}"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn-reject"
+                                        onclick="return confirm('Bạn có chắc muốn hủy đơn đã xác nhận này không?')">
+                                    Hủy
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <span th:if="${booking.status == 'Đã từ chối'
+                                      || booking.status == 'Đã hủy'
+                                      || booking.status == 'Đã hoàn thành'}">
+                            Đã xử lý
+                        </span>
+                    </td>
+                </tr>
+
+                <tr th:if="${bookings == null || #lists.isEmpty(bookings)}">
+                    <td colspan="11">Chưa có đơn đặt bàn nào.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

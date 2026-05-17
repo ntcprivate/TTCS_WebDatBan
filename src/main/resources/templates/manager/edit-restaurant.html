@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Sửa nhà hàng</h1>
+            <p>Cập nhật thông tin nhà hàng.</p>
+        </div>
+
+        <div class="manager-form-wrapper">
+
+            <form th:action="@{'/manager/restaurants/' + ${restaurant.id} + '/edit'}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="manager-form">
+
+                <div class="form-group">
+                    <label>Tên nhà hàng</label>
+                    <input type="text"
+                           name="name"
+                           th:value="${restaurant.name}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Thành phố</label>
+                    <select name="city" required>
+                        <option value="">Chọn thành phố</option>
+                        <option value="Hà Nội" th:selected="${restaurant.city == 'Hà Nội'}">Hà Nội</option>
+                        <option value="Hồ Chí Minh" th:selected="${restaurant.city == 'Hồ Chí Minh'}">Hồ Chí Minh</option>
+                        <option value="Cần Thơ" th:selected="${restaurant.city == 'Cần Thơ'}">Cần Thơ</option>
+                        <option value="Hải Phòng" th:selected="${restaurant.city == 'Hải Phòng'}">Hải Phòng</option>
+                        <option value="Bắc Ninh" th:selected="${restaurant.city == 'Bắc Ninh'}">Bắc Ninh</option>
+                        <option value="Lạng Sơn" th:selected="${restaurant.city == 'Lạng Sơn'}">Lạng Sơn</option>
+                        <option value="Nam Định" th:selected="${restaurant.city == 'Nam Định'}">Nam Định</option>
+                        <option value="Đà Nẵng" th:selected="${restaurant.city == 'Đà Nẵng'}">Đà Nẵng</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text"
+                           name="address"
+                           th:value="${restaurant.address}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Loại ẩm thực</label>
+                    <select name="cuisineType" required>
+                        <option value="">Chọn loại ẩm thực</option>
+                        <option value="Lẩu" th:selected="${restaurant.cuisineType == 'Lẩu'}">Lẩu</option>
+                        <option value="BBQ" th:selected="${restaurant.cuisineType == 'BBQ'}">BBQ</option>
+                        <option value="Hải sản" th:selected="${restaurant.cuisineType == 'Hải sản'}">Hải sản</option>
+                        <option value="Buffet" th:selected="${restaurant.cuisineType == 'Buffet'}">Buffet</option>
+                        <option value="Nhà hàng chay" th:selected="${restaurant.cuisineType == 'Nhà hàng chay'}">Nhà hàng chay</option>
+                        <option value="Pizza" th:selected="${restaurant.cuisineType == 'Pizza'}">Pizza</option>
+                        <option value="Món Âu" th:selected="${restaurant.cuisineType == 'Món Âu'}">Món Âu</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Loại hình phục vụ</label>
+                    <select name="serviceType" required>
+                        <option value="">Chọn mô hình phục vụ</option>
+                        <option value="Gia đình" th:selected="${restaurant.serviceType == 'Gia đình'}">Gia đình</option>
+                        <option value="Băng chuyền" th:selected="${restaurant.serviceType == 'Băng chuyền'}">Băng chuyền</option>
+                        <option value="Tự phục vụ" th:selected="${restaurant.serviceType == 'Tự phục vụ'}">Tự phục vụ</option>
+                        <option value="Cao cấp" th:selected="${restaurant.serviceType == 'Cao cấp'}">Cao cấp</option>
+                        <option value="Sân vườn" th:selected="${restaurant.serviceType == 'Sân vườn'}">Sân vườn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Giờ mở cửa</label>
+
+                    <div class="time-range">
+                        <input type="time"
+                               name="openTime"
+                               th:value="${#strings.substringBefore(restaurant.openingHours, ' - ')}"
+                               required>
+
+                        <span class="time-separator">→</span>
+
+                        <input type="time"
+                               name="closeTime"
+                               th:value="${#strings.substringAfter(restaurant.openingHours, ' - ')}"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Khoảng giá</label>
+                    <select name="priceRange" required>
+                        <option value="">Chọn khoảng giá</option>
+                        <option value="50k - 100k" th:selected="${restaurant.priceRange == '50k - 100k'}">50k - 100k</option>
+                        <option value="100k - 200k" th:selected="${restaurant.priceRange == '100k - 200k'}">100k - 200k</option>
+                        <option value="200k - 300k" th:selected="${restaurant.priceRange == '200k - 300k'}">200k - 300k</option>
+                        <option value="300k - 400k" th:selected="${restaurant.priceRange == '300k - 400k'}">300k - 400k</option>
+                        <option value="400k - 500k" th:selected="${restaurant.priceRange == '400k - 500k'}">400k - 500k</option>
+                        <option value="500k+" th:selected="${restaurant.priceRange == '500k+'}">500k+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Sức chứa</label>
+                    <input type="number"
+                           name="capacity"
+                           min="1"
+                           th:value="${restaurant.capacity}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh nhà hàng</label>
+                    <div class="custom-file-upload">
+                        <span id="file-name">Chưa chọn ảnh</span>
+
+                        <label for="imageFile" class="file-upload-btn">
+                            Chọn ảnh nhà hàng
+                        </label>
+
+                        <input type="file"
+                               id="imageFile"
+                               name="imageFile"
+                               accept="image/*">
+                    </div>
+
+                    <small>
+                        Nếu không chọn ảnh mới, hệ thống sẽ giữ nguyên ảnh cũ.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea name="description"
+                              rows="5"
+                              th:text="${restaurant.description}"></textarea>
+                </div>
+
+                <div class="manager-form-actions">
+                    <a href="/manager/restaurants"
+                       class="btn btn-outline">
+                        Quay lại
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Lưu thay đổi
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+<script>
+    const imageInput = document.getElementById("imageFile");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+        } else {
+            fileName.textContent = "Chưa chọn ảnh";
+        }
+    });
+</script>
+</body>
+</html>

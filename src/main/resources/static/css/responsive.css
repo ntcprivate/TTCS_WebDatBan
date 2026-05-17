@@ -1,0 +1,42 @@
+@media (max-width: 992px) {
+
+    .search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .header-inner {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 0;
+        gap: 16px;
+    }
+
+    .main-nav {
+        gap: 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+}
+@media (max-width: 768px) {
+    .restaurant-grid,
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

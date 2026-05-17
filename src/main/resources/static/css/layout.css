@@ -1,0 +1,102 @@
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #eee0d0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-inner {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    color: #9a5b13;
+}
+
+.main-nav {
+    display: flex;
+    gap: 42px;
+}
+
+.header-actions,
+.auth-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.header-actions .btn,
+.auth-actions .btn {
+    font-size: 15px;
+    padding: 11px 22px;
+    min-width: 108px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.hello-user {
+    font-size: 16px;
+    color: #2b1d12;
+}
+
+.site-footer {
+    background: #2b1d12;
+    color: #fff;
+    margin-top: 60px;
+    padding: 24px 0;
+}
+
+.footer-inner {
+    text-align: center;
+    font-size: 14px;
+}
+
+.container {
+    width: 96%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.user-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 108px;
+    height: 46px;
+    padding: 0 22px;
+
+    border: 1.5px solid #d4a017;
+    border-radius: 18px;
+
+    background: #fff8f0;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+
+.user-name {
+    color: #2b1d12;
+    font-weight: 700;
+    font-size: 15px;
+}
+.user-label {
+    display: none;
+}
+.main-nav a {
+    font-size: 18px;
+    font-weight: 700;
+    color: #3a2a1a;
+}
+
+.main-nav a:hover {
+    color: #b7791f;
+}

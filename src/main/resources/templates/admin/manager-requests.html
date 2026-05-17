@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Duyệt Manager</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Duyệt yêu cầu Manager</h1>
+            <p>Danh sách customer gửi yêu cầu trở thành manager.</p>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <div class="manager-table-card">
+            <div class="manager-table-scroll">
+                <table class="manager-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Họ tên</th>
+                        <th>SĐT</th>
+                        <th>CCCD</th>
+                        <th>Email</th>
+                        <th>Lý do</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="request : ${requests}">
+                        <td th:text="${request.id}">1</td>
+                        <td th:text="${request.fullName}">Tên</td>
+                        <td th:text="${request.phone}">SĐT</td>
+                        <td th:text="${request.citizenId}">CCCD</td>
+                        <td th:text="${request.email}">Email</td>
+                        <td th:text="${request.reason}">Lý do</td>
+
+                        <td>
+                            <span class="status-badge status-pending"
+                                  th:if="${request.status == 'PENDING'}">
+                                Chờ duyệt
+                            </span>
+
+                            <span class="status-badge status-confirmed"
+                                  th:if="${request.status == 'APPROVED'}">
+                                Đã duyệt
+                            </span>
+
+                            <span class="status-badge status-rejected"
+                                  th:if="${request.status == 'REJECTED'}">
+                                Từ chối
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons" th:if="${request.status == 'PENDING'}">
+                                <form th:action="@{'/admin/manager-requests/' + ${request.id} + '/approve'}"
+                                      method="post">
+                                    <button class="btn-confirm" type="submit">
+                                        Duyệt
+                                    </button>
+                                </form>
+
+                                <form th:action="@{'/admin/manager-requests/' + ${request.id} + '/reject'}"
+                                      method="post">
+                                    <button class="btn-reject"
+                                            type="submit"
+                                            onclick="return confirm('Từ chối yêu cầu này?')">
+                                        Từ chối
+                                    </button>
+                                </form>
+                            </div>
+
+                            <span th:if="${request.status != 'PENDING'}">Đã xử lý</span>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${requests == null || #lists.isEmpty(requests)}">
+                        <td colspan="8">Chưa có yêu cầu nào.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

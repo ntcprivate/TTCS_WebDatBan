@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Duyệt yêu cầu đăng ký nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Duyệt yêu cầu đăng ký nhà hàng</h1>
+            <p>Các nhà hàng manager gửi lên đang chờ admin phê duyệt.</p>
+        </div>
+
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-error"
+             th:text="${error}">
+        </div>
+
+        <div class="restaurant-grid">
+
+            <div class="restaurant-card"
+                 th:each="restaurant : ${restaurants}">
+
+                <div class="restaurant-card-top">
+
+                    <h2 th:text="${restaurant.name}">
+                        Tên nhà hàng
+                    </h2>
+
+                    <div>
+
+                        <span class="status-badge status-pending"
+                              th:if="${restaurant.approvalStatus == 'PENDING'}">
+                            Chờ duyệt
+                        </span>
+
+                        <span class="status-badge status-confirmed"
+                              th:if="${restaurant.approvalStatus == 'APPROVED'}">
+                            Đã duyệt
+                        </span>
+
+                        <span class="status-badge status-rejected"
+                              th:if="${restaurant.approvalStatus == 'REJECTED'}">
+                            Từ chối
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <img th:src="@{'/uploads/restaurants/' + ${restaurant.image}}"
+                     alt="Ảnh nhà hàng"
+                     class="restaurant-request-image">
+
+                <div class="restaurant-request-info">
+
+                    <p>
+                        <strong>Tên chủ:</strong>
+                        <span th:text="${restaurant.ownerName}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Thành phố:</strong>
+                        <span th:text="${restaurant.city}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Địa chỉ:</strong>
+                        <span th:text="${restaurant.address}"></span>
+                    </p>
+
+                    <p>
+                        <strong>SĐT liên hệ:</strong>
+                        <span th:text="${restaurant.contactPhone}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span th:text="${restaurant.ownerEmail}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Loại ẩm thực:</strong>
+                        <span th:text="${restaurant.cuisineType}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Loại phục vụ:</strong>
+                        <span th:text="${restaurant.serviceType}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Giờ mở cửa:</strong>
+                        <span th:text="${restaurant.openingHours}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Khoảng giá:</strong>
+                        <span th:text="${restaurant.priceRange}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Sức chứa:</strong>
+                        <span th:text="${restaurant.capacity}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Giới thiệu:</strong>
+                        <span th:text="${restaurant.description}"></span>
+                    </p>
+
+                </div>
+
+                <div class="action-buttons"
+                     th:if="${restaurant.approvalStatus == 'PENDING'}">
+
+                    <form th:action="@{'/admin/restaurant-requests/' + ${restaurant.id} + '/approve'}"
+                          method="post">
+
+                        <button class="btn-confirm"
+                                type="submit">
+                            Phê duyệt
+                        </button>
+
+                    </form>
+
+                    <form th:action="@{'/admin/restaurant-requests/' + ${restaurant.id} + '/reject'}"
+                          method="post">
+
+                        <button class="btn-reject"
+                                type="submit"
+                                onclick="return confirm('Từ chối nhà hàng này?')">
+
+                            Từ chối
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div th:if="${restaurant.approvalStatus != 'PENDING'}"
+                     class="request-processed">
+
+                    Đã xử lý
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div th:if="${restaurants == null || #lists.isEmpty(restaurants)}"
+             class="empty-box">
+
+            Chưa có yêu cầu đăng ký nhà hàng nào.
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

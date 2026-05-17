@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử đặt bàn</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Lịch sử đặt bàn</h1>
+            <p>Các đơn đặt bàn của bạn.</p>
+        </div>
+
+        <div class="booking-table-wrap">
+            <table class="booking-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Nhà hàng</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Người</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}"></td>
+                    <td th:text="${booking.restaurant.name}"></td>
+                    <td th:text="${booking.bookingDate}"></td>
+                    <td th:text="${booking.bookingTime}"></td>
+                    <td th:text="${booking.numberOfPeople}"></td>
+                    <td th:text="${booking.totalAmount != null ? #numbers.formatInteger(booking.totalAmount, 0, 'POINT') + 'đ' : '0đ'}"></td>
+                    <td>
+                        <span class="status-badge"
+                              th:classappend="${booking.status == 'Đã xác nhận'} ? ' status-confirmed' :
+                                            (${booking.status == 'Đã từ chối'} ? ' status-rejected' :
+                                            (${booking.status == 'Đã hủy'} ? ' status-cancelled' : ' status-pending'))"
+                              th:text="${booking.status}">
+                        </span>
+                    </td>
+                    <td>
+                        <a th:href="@{'/customer/bookings/' + ${booking.id}}"
+                           class="btn btn-outline">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(bookings)}">
+                    <td colspan="8">Bạn chưa có đơn đặt bàn nào.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

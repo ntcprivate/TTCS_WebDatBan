@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/restaurant.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="restaurant-list-page">
+    <section class="page-hero">
+        <div class="container">
+            <h1>Danh sách nhà hàng</h1>
+            <p>Tìm kiếm và lựa chọn nhà hàng phù hợp với nhu cầu của bạn.</p>
+        </div>
+    </section>
+    <section class="filter-section">
+        <div class="container">
+
+            <form action="/restaurants" method="get" class="filter-box">
+
+                <div class="search-item">
+                    <label>Thành phố</label>
+
+                    <select name="city">
+
+                        <option value=""
+                                th:selected="${city == null || city == ''}">
+                            Tất cả
+                        </option>
+
+                        <option value="Hà Nội"
+                                th:selected="${city == 'Hà Nội'}">
+                            Hà Nội
+                        </option>
+
+                        <option value="Hồ Chí Minh"
+                                th:selected="${city == 'Hồ Chí Minh'}">
+                            Hồ Chí Minh
+                        </option>
+
+                        <option value="Cần Thơ"
+                                th:selected="${city == 'Cần Thơ'}">
+                            Cần Thơ
+                        </option>
+
+                        <option value="Hải Phòng"
+                                th:selected="${city == 'Hải Phòng'}">
+                            Hải Phòng
+                        </option>
+
+                        <option value="Bắc Ninh"
+                                th:selected="${city == 'Bắc Ninh'}">
+                            Bắc Ninh
+                        </option>
+
+                        <option value="Lạng Sơn"
+                                th:selected="${city == 'Lạng Sơn'}">
+                            Lạng Sơn
+                        </option>
+
+                        <option value="Nam Định"
+                                th:selected="${city == 'Nam Định'}">
+                            Nam Định
+                        </option>
+
+                        <option value="Đà Nẵng"
+                                th:selected="${city == 'Đà Nẵng'}">
+                            Đà Nẵng
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="search-item">
+                    <label>Khoảng giá</label>
+
+                    <select name="priceRange">
+
+                        <option value=""
+                                th:selected="${priceRange == null || priceRange == ''}">
+                            Tất cả
+                        </option>
+
+                        <option value="50k - 100k"
+                                th:selected="${priceRange == '50k - 100k'}">
+                            50k - 100k
+                        </option>
+
+                        <option value="100k - 200k"
+                                th:selected="${priceRange == '100k - 200k'}">
+                            100k - 200k
+                        </option>
+
+                        <option value="200k - 300k"
+                                th:selected="${priceRange == '200k - 300k'}">
+                            200k - 300k
+                        </option>
+
+                        <option value="300k - 400k"
+                                th:selected="${priceRange == '300k - 400k'}">
+                            300k - 400k
+                        </option>
+
+                        <option value="400k - 500k"
+                                th:selected="${priceRange == '400k - 500k'}">
+                            400k - 500k
+                        </option>
+
+                        <option value="500k+"
+                                th:selected="${priceRange == '500k+'}">
+                            500k+
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="search-item">
+                    <label>Loại ẩm thực</label>
+
+                    <select name="cuisineType">
+
+                        <option value=""
+                                th:selected="${cuisineType == null || cuisineType == ''}">
+                            Tất cả
+                        </option>
+
+                        <option value="Lẩu"
+                                th:selected="${cuisineType == 'Lẩu'}">
+                            Lẩu
+                        </option>
+
+                        <option value="BBQ"
+                                th:selected="${cuisineType == 'BBQ'}">
+                            BBQ
+                        </option>
+
+                        <option value="Hải sản"
+                                th:selected="${cuisineType == 'Hải sản'}">
+                            Hải sản
+                        </option>
+
+                        <option value="Buffet"
+                                th:selected="${cuisineType == 'Buffet'}">
+                            Buffet
+                        </option>
+
+                        <option value="Nhà hàng chay"
+                                th:selected="${cuisineType == 'Nhà hàng chay'}">
+                            Nhà hàng chay
+                        </option>
+
+                        <option value="Pizza"
+                                th:selected="${cuisineType == 'Pizza'}">
+                            Pizza
+                        </option>
+
+                        <option value="Món Âu"
+                                th:selected="${cuisineType == 'Món Âu'}">
+                            Món Âu
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="search-item">
+                    <label>Mô hình phục vụ</label>
+
+                    <select name="serviceType">
+
+                        <option value=""
+                                th:selected="${serviceType == null || serviceType == ''}">
+                            Tất cả
+                        </option>
+
+                        <option value="Gia đình"
+                                th:selected="${serviceType == 'Gia đình'}">
+                            Gia đình
+                        </option>
+
+                        <option value="Băng chuyền"
+                                th:selected="${serviceType == 'Băng chuyền'}">
+                            Băng chuyền
+                        </option>
+
+                        <option value="Tự phục vụ"
+                                th:selected="${serviceType == 'Tự phục vụ'}">
+                            Tự phục vụ
+                        </option>
+
+                        <option value="Cao cấp"
+                                th:selected="${serviceType == 'Cao cấp'}">
+                            Cao cấp
+                        </option>
+
+                        <option value="Sân vườn"
+                                th:selected="${serviceType == 'Sân vườn'}">
+                            Sân vườn
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary filter-btn">
+                    Tìm kiếm
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+    <section class="restaurant-list-section">
+        <div class="container">
+            <div class="restaurant-grid restaurant-grid-4">
+                <div class="restaurant-card" th:each="restaurant : ${restaurants}">
+                    <img th:src="@{'/uploads/restaurants/' + ${restaurant.image}}" alt="Ảnh nhà hàng">
+
+                    <div class="restaurant-info">
+                        <h3 th:text="${restaurant.name}">Tên nhà hàng</h3>
+                        <p th:text="${restaurant.address}">Địa chỉ</p>
+                        <p>
+                            <span th:text="${restaurant.cuisineType}">Ẩm thực</span>
+                            ·
+                            <span th:text="${restaurant.serviceType}">Phục vụ</span>
+                        </p>
+                        <p th:text="${restaurant.openingHours}">Giờ mở cửa</p>
+                        <p>
+                            <strong th:text="${restaurant.priceRange}">Khoảng giá</strong>
+                        </p>
+
+                        <div class="card-actions">
+                            <a th:href="@{'/restaurants/' + ${restaurant.id} + '/booking'}" class="btn btn-primary">
+                                Đặt chỗ ngay
+                            </a>
+                            <a th:href="@{'/restaurants/' + ${restaurant.id}}" class="btn btn-outline">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

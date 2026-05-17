@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý Tối nay ăn gì</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="manager-page">
+    <div class="container">
+
+        <div class="manager-heading">
+            <h1>Admin - Quản lý “Tối nay ăn gì”</h1>
+            <p>Chọn món ăn được hiển thị ở mục Tối nay ăn gì trên trang chủ.</p>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <a href="/admin/dashboard" class="btn btn-outline">
+                Quay lại dashboard
+            </a>
+        </div>
+
+        <div class="admin-food-grid">
+
+            <div class="admin-food-card" th:each="food : ${foods}">
+
+                <div class="admin-food-top">
+                    <h2 th:text="${food.name}">Tên món ăn</h2>
+
+                    <span class="status-badge status-confirmed"
+                          th:if="${food.showOnHome == true}">
+                        Đang hiển thị
+                    </span>
+
+                    <span class="status-badge status-cancelled"
+                          th:if="${food.showOnHome == false || food.showOnHome == null}">
+                        Đang ẩn
+                    </span>
+                </div>
+
+                <img th:src="@{'/uploads/foods/' + ${food.image}}"
+                     alt="Ảnh món ăn"
+                     class="admin-food-image">
+
+                <p>
+                    <strong>Tên nhà hàng:</strong>
+                    <span th:text="${food.restaurant != null ? food.restaurant.name : 'Chưa có'}">
+                        Tên nhà hàng
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Giá:</strong>
+                    <span th:text="${#numbers.formatInteger(food.price, 0, 'POINT')} + 'đ'">
+                        0đ
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Trạng thái hiện ở trang chủ:</strong>
+                    <span th:text="${food.showOnHome == true ? 'Có' : 'Không'}">
+                        Không
+                    </span>
+                </p>
+
+                <form th:action="@{'/admin/tonight-foods/' + ${food.id} + '/toggle'}"
+                      method="post">
+
+                    <button type="submit"
+                            th:class="${food.showOnHome == true ? 'btn-food-hide' : 'btn-food-show'}"
+                            th:text="${food.showOnHome == true ? 'Ẩn ở trang chủ' : 'Hiện ở trang chủ'}">
+                        Hiện ở trang chủ
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div th:if="${foods == null || #lists.isEmpty(foods)}"
+                 class="admin-food-card">
+                Chưa có món ăn nào.
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

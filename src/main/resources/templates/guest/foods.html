@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ăn uống</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/restaurant.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Ăn uống</h1>
+            <p>Khám phá các món ăn hấp dẫn từ những nhà hàng nổi bật.</p>
+        </div>
+    </section>
+    <section class="filter-section">
+        <div class="container">
+            <form action="/foods" method="get" class="filter-box food-filter-box">
+
+                <div class="search-item">
+                    <label>Tên món ăn</label>
+                    <input type="text"
+                           name="keyword"
+                           placeholder="Nhập tên món ăn..."
+                           th:value="${keyword}">
+                </div>
+
+                <div class="search-item">
+
+                    <label>Khoảng giá</label>
+
+                    <select name="priceRange">
+
+                        <option value=""
+                                th:selected="${priceRange == null || priceRange == ''}">
+                            Tất cả
+                        </option>
+
+                        <option value="under_50000"
+                                th:selected="${priceRange == 'under_50000'}">
+                            Dưới 50.000đ
+                        </option>
+
+                        <option value="50000_200000"
+                                th:selected="${priceRange == '50000_200000'}">
+                            50.000đ - 200.000đ
+                        </option>
+
+                        <option value="200000_500000"
+                                th:selected="${priceRange == '200000_500000'}">
+                            200.000đ - 500.000đ
+                        </option>
+
+                        <option value="over_500000"
+                                th:selected="${priceRange == 'over_500000'}">
+                            Trên 500.000đ
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary filter-btn">Tìm kiếm</button>
+            </form>
+        </div>
+    </section>
+    <section class="restaurant-list-section">
+        <div class="container">
+            <div class="food-grid">
+                <div class="food-card" th:each="food : ${foods}">
+                    <img th:src="@{'/uploads/foods/' + ${food.image}}"
+                         alt="Ảnh món ăn">
+
+                    <div class="food-info">
+                        <h3 th:text="${food.name}">Tên món ăn</h3>
+                        <p th:text="${food.description}">Mô tả món ăn</p>
+                        <p>
+                            Nhà hàng:
+                            <strong th:text="${food.restaurant.name}">Tên nhà hàng</strong>
+                        </p>
+                        <strong th:text="${#numbers.formatInteger(food.price, 0, 'POINT')} + 'đ'">250.000đ</strong>
+
+                        <a th:href="@{'/restaurants/' + ${food.restaurant.id}}" class="btn btn-primary">
+                            Đặt món
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

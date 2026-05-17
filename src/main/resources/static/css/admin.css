@@ -1,0 +1,133 @@
+.admin-user-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-user-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    border: 1px solid #ececec;
+}
+
+.admin-user-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.admin-user-top h2 {
+    margin: 0;
+    color: #2d160c;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.admin-user-card p {
+    margin: 12px 0;
+    color: #2d160c;
+    font-size: 17px;
+}
+
+.admin-user-card strong {
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+
+    .admin-user-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+.admin-food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.admin-food-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.admin-food-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.admin-food-top h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #2d160c;
+}
+
+.admin-food-image {
+    width: 180px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+
+.admin-food-card p {
+    margin: 10px 0;
+    color: #2d160c;
+    font-size: 16px;
+}
+
+.admin-food-card form {
+    margin-top: 18px;
+}
+
+.admin-food-card button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-food-show {
+    background: #157347;
+    color: #fff;
+}
+
+.btn-food-hide {
+    background: #b91c1c;
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .admin-food-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #e8f7ee;
+    color: #1f7a3f;
+    border: 1px solid #b7e2c4;
+}
+
+.alert-error {
+    background: #fdeaea;
+    color: #b42318;
+    border: 1px solid #f3b6b6;
+}

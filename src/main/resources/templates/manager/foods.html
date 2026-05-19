@@ -56,11 +56,6 @@
 
                     <div class="manager-card-actions">
 
-                        <a th:href="@{'/manager/restaurants/' + ${restaurant.id} + '/foods/' + ${food.id} + '/edit'}"
-                           class="btn btn-outline">
-                            Sửa
-                        </a>
-
                         <form th:action="@{'/manager/restaurants/' + ${restaurant.id} + '/foods/' + ${food.id} + '/delete'}"
                               method="post"
                               style="display:inline;">

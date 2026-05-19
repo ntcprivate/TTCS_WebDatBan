@@ -131,3 +131,127 @@
     color: #b42318;
     border: 1px solid #f3b6b6;
 }
+.booking-filter-box {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    background: #fff;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(80, 48, 18, 0.08);
+    margin-bottom: 24px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-item label {
+    font-weight: 700;
+    color: #3b2412;
+    font-size: 14px;
+}
+
+.filter-item input,
+.filter-item select {
+    height: 42px;
+    border: 1px solid #e2d6c8;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+    background: #fff;
+    outline: none;
+}
+
+.filter-item input:focus,
+.filter-item select:focus {
+    border-color: #c8861a;
+    box-shadow: 0 0 0 3px rgba(200, 134, 26, 0.12);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-actions .btn {
+    height: 42px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+.manager-page .container {
+    width: 96%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.booking-filter-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+    width: 100%;
+    background: #fff;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 26px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-item input,
+.filter-item select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e7d9c7;
+    border-radius: 12px;
+    padding: 0 14px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.manager-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 18px;
+}
+
+.manager-table {
+    width: 100%;
+    min-width: 1300px;
+    border-collapse: collapse;
+}
+.manager-table th:nth-child(1),
+.manager-table td:nth-child(1) {
+    width: 60px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.manager-table th:nth-child(7),
+.manager-table td:nth-child(7) {
+    width: 70px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.manager-table th:last-child,
+.manager-table td:last-child {
+    width: 220px;
+    min-width: 220px;
+}

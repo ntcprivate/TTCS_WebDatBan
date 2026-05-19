@@ -1153,3 +1153,167 @@
     color: #6b4b4b;
     line-height: 1.6;
 }
+.food-actions{
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+.revenue-filter {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.revenue-filter select,
+.revenue-filter input {
+    height: 34px;
+    border: 1px solid #ead8c0;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+.revenue-filter button {
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: #b7791f;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+.manager-table-wrapper {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(80, 48, 18, 0.08);
+}
+
+.manager-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.manager-table thead {
+    background: #fff4e8;
+}
+
+.manager-table th {
+    padding: 16px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #2b1d12;
+    text-align: left;
+}
+
+.manager-table td {
+    padding: 18px 14px;
+    font-size: 14px;
+    color: #2b1d12;
+    border-bottom: 1px solid #f0e8df;
+    vertical-align: middle;
+}
+
+.manager-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.manager-table tbody tr:hover {
+    background: #fffaf4;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff0c7;
+    color: #c47b00;
+}
+
+.status-confirmed {
+    background: #d9f8df;
+    color: #159447;
+}
+
+.status-completed {
+    background: #ffe2a8;
+    color: #bd7600;
+}
+
+.status-rejected,
+.status-cancelled {
+    background: #ffe0e0;
+    color: #d92929;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-confirm,
+.btn-complete,
+.btn-reject {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    background: #16a34a;
+}
+
+.btn-complete {
+    background: #64748b;
+}
+
+.btn-reject {
+    background: #ef2d2d;
+}
+/* Restaurant bookings table */
+.restaurant-booking-page .container {
+    width: 96%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.restaurant-booking-page .manager-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.restaurant-booking-page .manager-table {
+    width: 100%;
+    min-width: 1250px;
+}
+
+.restaurant-booking-page .manager-table th:nth-child(1),
+.restaurant-booking-page .manager-table td:nth-child(1) {
+    width: 60px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.restaurant-booking-page .manager-table th:nth-child(6),
+.restaurant-booking-page .manager-table td:nth-child(6) {
+    width: 70px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.restaurant-booking-page .manager-table th:last-child,
+.restaurant-booking-page .manager-table td:last-child {
+    width: 220px;
+    min-width: 220px;
+}

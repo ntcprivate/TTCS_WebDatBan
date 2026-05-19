@@ -48,7 +48,7 @@ public class SecurityConfig {
                                 "/api/chatbot"
                         ).permitAll()
 
-                        .requestMatchers("/manager/**").hasRole("MANAGER")
+                        .requestMatchers("/manager/**").hasAnyRole("MANAGER", "ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/customer/**").hasAnyRole("CUSTOMER", "MANAGER", "ADMIN")
                         .requestMatchers("/account").hasAnyRole("CUSTOMER", "MANAGER", "ADMIN")

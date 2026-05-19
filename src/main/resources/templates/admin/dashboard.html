@@ -34,8 +34,32 @@
             </div>
 
             <div class="dashboard-card">
-                <h3>Tổng customer</h3>
-                <h2 th:text="${totalCustomers}">0</h2>
+                <p th:text="'Doanh thu tất cả nhà hàng'"></p>
+                <p th:text="'Tháng ' + ${selectedMonth} + '/' + ${selectedYear}"></p>
+                <h2 th:text="${#numbers.formatInteger(monthlyRevenue, 0, 'POINT')} + 'đ'">
+                    0đ
+                </h2>
+
+                <form method="get"
+                      action="/admin/dashboard"
+                      class="revenue-filter">
+
+                    <select name="month">
+                        <option th:each="m : ${#numbers.sequence(1,12)}"
+                                th:value="${m}"
+                                th:text="'Tháng ' + ${m}"
+                                th:selected="${m == selectedMonth}">
+                        </option>
+                    </select>
+
+                    <input type="number"
+                           name="year"
+                           th:value="${selectedYear}"
+                           min="2020"
+                           max="2100">
+
+                    <button type="submit">Xem</button>
+                </form>
             </div>
 
             <div class="dashboard-card">

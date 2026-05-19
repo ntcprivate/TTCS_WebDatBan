@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import com.example.TTCS_WebDatBan.entity.Food;
 import com.example.TTCS_WebDatBan.repository.FoodRepository;
@@ -388,6 +389,8 @@ public class ManagerRestaurantController {
     }
     @GetMapping("/manager/restaurants/{id}/bookings")
     public String restaurantBookings(@PathVariable Long id,
+                                     @RequestParam(required = false) Integer month,
+                                     @RequestParam(required = false) Integer year,
                                      Authentication authentication,
                                      Model model) {
 
@@ -396,11 +399,34 @@ public class ManagerRestaurantController {
         Restaurant restaurant = restaurantRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy nhà hàng"));
 
-        if (!phone.equals(restaurant.getManagerPhone())) {
+        boolean isOwnerManager = phone.equals(restaurant.getManagerPhone());
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+
+        if (!isOwnerManager && !isAdmin) {
             return "error/403";
         }
 
-        List<Booking> bookings = bookingRepository.findByRestaurantIdOrderByCreatedAtDesc(id);
+        LocalDate now = LocalDate.now();
+
+        int selectedMonth = month != null ? month : now.getMonthValue();
+        int selectedYear = year != null ? year : now.getYear();
+
+        List<Booking> bookings =
+                bookingRepository.findByRestaurantIdOrderByCreatedAtDesc(id);
+
+        long monthlyRevenue =
+                bookingRepository.getRevenueByRestaurantIdAndMonth(
+                        id,
+                        selectedMonth,
+                        selectedYear
+                );
+
+        model.addAttribute("monthlyRevenue", monthlyRevenue);
+        model.addAttribute("selectedMonth", selectedMonth);
+        model.addAttribute("selectedYear", selectedYear);
 
         model.addAttribute("restaurant", restaurant);
         model.addAttribute("bookings", bookings);
@@ -422,6 +448,8 @@ public class ManagerRestaurantController {
     @PostMapping("/manager/restaurants/create")
     public String createRestaurant(@ModelAttribute Restaurant restaurant,
                                    @RequestParam("imageFile") MultipartFile imageFile,
+                                   @RequestParam String openTime,
+                                   @RequestParam String closeTime,
                                    Authentication authentication) throws IOException {
 
         String phone = authentication.getName();
@@ -460,7 +488,7 @@ public class ManagerRestaurantController {
         } else {
             restaurant.setImage("default-restaurant.jpg");
         }
-
+        restaurant.setOpeningHours(openTime + " - " + closeTime);
         restaurantRepository.save(restaurant);
         emailService.sendRestaurantRegisterToAdmin(restaurant);
         return "redirect:/manager/restaurants";

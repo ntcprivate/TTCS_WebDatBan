@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/components.css}">
     <link rel="stylesheet" th:href="@{/css/layout.css}">
     <link rel="stylesheet" th:href="@{/css/manager.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 <body>
 
@@ -25,87 +26,193 @@
             <a href="/admin/dashboard" class="btn btn-outline">Quay lại dashboard</a>
         </div>
 
-        <div class="manager-table-card">
-            <div class="manager-table-scroll">
-                <table class="manager-table">
-                    <thead>
-                    <tr>
-                        <th>Mã</th>
-                        <th>Khách hàng</th>
-                        <th>SĐT</th>
-                        <th>Nhà hàng</th>
-                        <th>Ngày</th>
-                        <th>Giờ</th>
-                        <th>Người</th>
-                        <th>Tổng tiền</th>
-                        <th>Món ăn</th>
-                        <th>Trạng thái</th>
-                    </tr>
-                    </thead>
+        <form action="/admin/bookings" method="get" class="booking-filter-box">
 
-                    <tbody>
-                    <tr th:each="booking : ${bookings}">
-                        <td th:text="${booking.id}">1</td>
-
-                        <td th:text="${booking.customerName}">Chung</td>
-
-                        <td th:text="${booking.customerPhone}">0123456789</td>
-
-                        <td th:text="${booking.restaurant != null ? booking.restaurant.name : 'Không có'}">
-                            Nhà hàng
-                        </td>
-
-                        <td th:text="${booking.bookingDate}">2026-05-15</td>
-
-                        <td th:text="${booking.bookingTime}">18:30</td>
-
-                        <td th:text="${booking.numberOfPeople}">2</td>
-
-                        <td th:text="${booking.totalAmount != null ? #numbers.formatDecimal(booking.totalAmount, 0, 'COMMA', 0, 'POINT') + 'đ' : '0đ'}">
-                            0đ
-                        </td>
-
-                        <td>
-    <span th:if="${booking.items == null || #lists.isEmpty(booking.items)}">
-        Không chọn món
-    </span>
-
-                            <span th:each="item, iterStat : ${booking.items}"
-                                  th:if="${booking.items != null && !#lists.isEmpty(booking.items)}">
-        <span th:text="${item.food.name + ' x ' + item.quantity}"></span>
-        <span th:if="${!iterStat.last}">, </span>
-    </span>
-                        </td>
-
-                        <td>
-    <span class="status-badge status-pending"
-          th:if="${booking.status == 'Chờ xác nhận'}">
-        Chờ xác nhận
-    </span>
-
-                            <span class="status-badge status-confirmed"
-                                  th:if="${booking.status == 'Đã xác nhận'}">
-        Đã xác nhận
-    </span>
-
-                            <span class="status-badge status-cancelled"
-                                  th:if="${booking.status == 'Đã hủy'}">
-        Đã hủy
-    </span>
-
-                            <span class="status-badge status-rejected"
-                                  th:if="${booking.status == 'Đã từ chối'}">
-        Đã từ chối
-    </span>
-                        </td>
-                    </tr>
-
-                    <tr th:if="${bookings == null || #lists.isEmpty(bookings)}">
-                        <td colspan="10">Chưa có đơn đặt bàn nào.</td>
-                    </tr>
-                    </tbody>
-                </table>
+            <div class="filter-item">
+                <label>Số điện thoại</label>
+                <input type="text"
+                       name="phone"
+                       placeholder="Nhập SĐT khách"
+                       th:value="${phone}">
             </div>
+
+            <div class="filter-item">
+                <label>Tên nhà hàng</label>
+                <input type="text"
+                       name="restaurantName"
+                       placeholder="Nhập tên nhà hàng"
+                       th:value="${restaurantName}">
+            </div>
+
+            <div class="filter-item">
+                <label>Trạng thái</label>
+                <select name="status">
+                    <option value="" th:selected="${status == null || status == ''}">
+                        Tất cả
+                    </option>
+
+                    <option value="Chờ xác nhận" th:selected="${status == 'Chờ xác nhận'}">
+                        Chờ xác nhận
+                    </option>
+
+                    <option value="Đã xác nhận" th:selected="${status == 'Đã xác nhận'}">
+                        Đã xác nhận
+                    </option>
+
+                    <option value="Đã hoàn thành" th:selected="${status == 'Đã hoàn thành'}">
+                        Đã hoàn thành
+                    </option>
+
+                    <option value="Đã từ chối" th:selected="${status == 'Đã từ chối'}">
+                        Đã từ chối
+                    </option>
+
+                    <option value="Đã hủy" th:selected="${status == 'Đã hủy'}">
+                        Đã hủy
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label>Ngày đặt</label>
+                <input type="date"
+                       name="date"
+                       th:value="${date}">
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">
+                    Tìm kiếm
+                </button>
+
+                <a href="/admin/bookings" class="btn btn-outline">
+                    Xóa lọc
+                </a>
+            </div>
+
+        </form>
+
+        <div class="manager-table-wrapper">
+
+            <table class="manager-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Khách hàng</th>
+                    <th>SĐT</th>
+                    <th>Nhà hàng</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Người</th>
+                    <th>Tổng tiền</th>
+                    <th>Món ăn</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}">1</td>
+
+                    <td th:text="${booking.customerName}">Chung</td>
+
+                    <td th:text="${booking.customerPhone}">0123456789</td>
+
+                    <td th:text="${booking.restaurant != null ? booking.restaurant.name : 'Không có'}">
+                        Nhà hàng
+                    </td>
+
+                    <td th:text="${booking.bookingDate}">2026-05-15</td>
+
+                    <td th:text="${booking.bookingTime}">18:30</td>
+
+                    <td th:text="${booking.numberOfPeople}">2</td>
+
+                    <td th:text="${booking.totalAmount != null ? #numbers.formatInteger(booking.totalAmount, 0, 'POINT') + 'đ' : '0đ'}">
+                        0đ
+                    </td>
+
+                    <td>
+                        <span th:if="${booking.items == null || #lists.isEmpty(booking.items)}">
+                            Không chọn món
+                        </span>
+
+                        <span th:if="${booking.items != null && !#lists.isEmpty(booking.items)}"
+                              th:each="item, iterStat : ${booking.items}">
+                            <span th:text="${item.food.name + ' x ' + item.quantity}"></span>
+                            <span th:if="${!iterStat.last}">, </span>
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge"
+                              th:text="${booking.status}"
+                              th:classappend="${booking.status == 'Đã xác nhận'} ? ' status-confirmed' :
+                                              (${booking.status == 'Đã hoàn thành'} ? ' status-completed' :
+                                              (${booking.status == 'Đã từ chối'} ? ' status-rejected' :
+                                              (${booking.status == 'Đã hủy'} ? ' status-cancelled' : ' status-pending')))">
+                            Chờ xác nhận
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons"
+                             th:if="${booking.status == 'Chờ xác nhận'}">
+
+                            <form th:action="@{'/admin/bookings/' + ${booking.id} + '/confirm'}"
+                                  method="post">
+                                <button type="submit" class="btn-confirm">
+                                    Xác nhận
+                                </button>
+                            </form>
+
+                            <form th:action="@{'/admin/bookings/' + ${booking.id} + '/reject'}"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn-reject"
+                                        onclick="return confirm('Bạn có chắc muốn từ chối đơn này không?')">
+                                    Từ chối
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <div class="action-buttons"
+                             th:if="${booking.status == 'Đã xác nhận'}">
+
+                            <form th:action="@{'/admin/bookings/' + ${booking.id} + '/complete'}"
+                                  method="post">
+                                <button type="submit" class="btn-complete">
+                                    Hoàn thành
+                                </button>
+                            </form>
+
+                            <form th:action="@{'/admin/bookings/' + ${booking.id} + '/cancel'}"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn-reject"
+                                        onclick="return confirm('Bạn có chắc muốn hủy đơn này không?')">
+                                    Hủy
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <span th:if="${booking.status == 'Đã hoàn thành'
+                                   || booking.status == 'Đã từ chối'
+                                   || booking.status == 'Đã hủy'}">
+                            Đã xử lý
+                        </span>
+                    </td>
+                </tr>
+
+                <tr th:if="${bookings == null || #lists.isEmpty(bookings)}">
+                    <td colspan="11">Chưa có đơn đặt bàn nào.</td>
+                </tr>
+                </tbody>
+            </table>
+
         </div>
 
     </div>

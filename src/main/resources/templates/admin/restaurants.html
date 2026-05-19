@@ -34,7 +34,7 @@
 
                     <thead>
                     <tr>
-                        <th>ID</th>
+                        <th style="width: 70px;">ID</th>
                         <th>Ảnh</th>
                         <th>Tên nhà hàng</th>
                         <th>Thành phố</th>
@@ -45,7 +45,7 @@
                         <th>Sức chứa</th>
                         <th>Ưu đãi</th>
                         <th>Quản trị viên</th>
-                        <th>Thao tác</th>
+                        <th style="width: 360px;">Thao tác</th>
                     </tr>
                     </thead>
 
@@ -128,6 +128,12 @@
                         <td>
 
                             <div class="action-buttons">
+
+                                <!-- Booking -->
+                                <a th:href="@{'/manager/restaurants/' + ${restaurant.id} + '/bookings'}"
+                                   class="btn btn-primary">
+                                    Booking
+                                </a>
 
                                 <!-- Khóa / Mở -->
                                 <form th:action="@{'/admin/restaurants/' + ${restaurant.id} + '/toggle-locked'}"

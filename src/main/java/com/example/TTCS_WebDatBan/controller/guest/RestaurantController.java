@@ -74,20 +74,49 @@ public class RestaurantController {
         boolean canComment = false;
 
         if (authentication != null) {
+
             String phone = authentication.getName();
 
-            canComment = bookingRepository.existsByRestaurantIdAndCustomerPhoneAndStatusIn(
-                    id,
-                    phone,
-                    List.of("Đã hoàn thành")
-            );
+            boolean hasCompletedBooking =
+                    bookingRepository.existsByRestaurantIdAndCustomerPhoneAndStatusIn(
+                            id,
+                            phone,
+                            List.of("Đã hoàn thành")
+                    );
+
+            boolean isRestaurantOwner =
+                    phone.equals(restaurant.getManagerPhone());
+
+            boolean isAdmin =
+                    authentication.getAuthorities()
+                            .stream()
+                            .anyMatch(auth ->
+                                    auth.getAuthority().equals("ROLE_ADMIN")
+                            );
+
+            canComment =
+                    hasCompletedBooking
+                            || isRestaurantOwner
+                            || isAdmin;
+        }
+
+        var comments = restaurantCommentRepository
+                .findByRestaurantIdAndParentIsNullOrderByCreatedAtDesc(id);
+
+        int commentCount = comments.size();
+
+        for (var comment : comments) {
+            if (comment.getReplies() != null) {
+                commentCount += comment.getReplies().size();
+            }
         }
 
         model.addAttribute("restaurant", restaurant);
         model.addAttribute("foods", foodRepository.findByRestaurantId(id));
-        model.addAttribute("comments",
-                restaurantCommentRepository.findByRestaurantIdAndParentIsNullOrderByCreatedAtDesc(id)
-        );
+
+        model.addAttribute("comments", comments);
+        model.addAttribute("commentCount", commentCount);
+
         model.addAttribute("canComment", canComment);
 
         return "guest/restaurant-detail";

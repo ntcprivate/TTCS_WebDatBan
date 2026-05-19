@@ -510,3 +510,21 @@
     padding: 18px;
     margin-bottom: 14px;
 }
+.delete-comment-form {
+    margin-top: 8px;
+}
+
+.delete-comment-form button {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-comment-form button:hover {
+    background: #fecaca;
+}

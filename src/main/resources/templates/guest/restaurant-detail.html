@@ -136,8 +136,11 @@
             </div>
         </div>
     </section>
-    <section class="comment-section">
-        <h2>Bình luận</h2>
+    <section class="comment-section" id="comments">
+        <h2>
+            Bình luận
+            <span th:text="'(' + ${commentCount} + ')'">(0)</span>
+        </h2>
 
         <div th:if="${canComment}" class="comment-form-box">
             <form th:action="@{'/restaurants/' + ${restaurant.id} + '/comments'}"
@@ -178,6 +181,16 @@
                     <small th:text="${#temporals.format(comment.createdAt, 'dd/MM/yyyy HH:mm')}">
                         20/05/2026 10:00
                     </small>
+                    <form th:if="${currentUser != null && currentUser.role.name() == 'ADMIN'}"
+                          th:action="@{'/restaurants/' + ${restaurant.id} + '/comments/' + ${comment.id} + '/delete'}"
+                          method="post"
+                          class="delete-comment-form">
+
+                        <button type="submit"
+                                onclick="return confirm('Xóa bình luận này?')">
+                            Xóa
+                        </button>
+                    </form>
                 </div>
 
                 <div th:if="${canComment}" class="reply-form">
@@ -215,7 +228,16 @@
                         <small th:text="${#temporals.format(reply.createdAt, 'dd/MM/yyyy HH:mm')}">
                             20/05/2026 10:00
                         </small>
+                        <form th:if="${currentUser != null && currentUser.role.name() == 'ADMIN'}"
+                              th:action="@{'/restaurants/' + ${restaurant.id} + '/comments/' + ${reply.id} + '/delete'}"
+                              method="post"
+                              class="delete-comment-form">
 
+                            <button type="submit"
+                                    onclick="return confirm('Xóa bình luận này?')">
+                                Xóa
+                            </button>
+                        </form>
                         <div th:if="${canComment}" class="reply-form">
 
                             <form th:action="@{'/restaurants/' + ${restaurant.id} + '/comments'}"

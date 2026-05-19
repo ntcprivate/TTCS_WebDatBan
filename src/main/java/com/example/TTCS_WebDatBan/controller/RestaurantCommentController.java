@@ -64,6 +64,33 @@ public class RestaurantCommentController {
 
         commentRepository.save(comment);
 
-        return "redirect:/restaurants/" + restaurantId;
+        return "redirect:/restaurants/" + restaurantId + "#comments";
+    }
+    @PostMapping("/restaurants/{restaurantId}/comments/{commentId}/delete")
+    public String deleteComment(@PathVariable Long restaurantId,
+                                @PathVariable Long commentId,
+                                Authentication authentication) {
+
+        if (authentication == null) {
+            return "redirect:/login";
+        }
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(auth ->
+                        auth.getAuthority().equals("ROLE_ADMIN")
+                                || auth.getAuthority().equals("ADMIN")
+                );
+
+        if (!isAdmin) {
+            return "error/403";
+        }
+
+        RestaurantComment comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy bình luận"));
+
+        commentRepository.delete(comment);
+
+        return "redirect:/restaurants/" + restaurantId + "#comments";
     }
 }

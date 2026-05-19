@@ -118,7 +118,14 @@ public class RestaurantController {
         model.addAttribute("commentCount", commentCount);
 
         model.addAttribute("canComment", canComment);
+        Double averageRating =
+                restaurantCommentRepository.getAverageRatingByRestaurantId(id);
 
+        long totalRatings =
+                restaurantCommentRepository.countRatingByRestaurantId(id);
+
+        model.addAttribute("averageRating", averageRating);
+        model.addAttribute("totalRatings", totalRatings);
         return "guest/restaurant-detail";
     }
 }

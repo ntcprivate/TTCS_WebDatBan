@@ -25,7 +25,21 @@
 
             <div class="detail-info">
                 <h1 th:text="${restaurant.name}">Tên nhà hàng</h1>
+                <div class="restaurant-rating">
 
+    <span th:if="${averageRating != null}">
+        ⭐
+        <span th:text="${#numbers.formatDecimal(averageRating,1,1)}">
+        </span>
+
+        (<span th:text="${totalRatings}"></span> đánh giá)
+    </span>
+
+                    <span th:if="${averageRating == null}">
+        Chưa có đánh giá
+    </span>
+
+                </div>
                 <div class="detail-meta detail-meta-list">
                     <div class="detail-meta-item">
                         <strong>Địa chỉ:</strong>
@@ -173,7 +187,14 @@
 
                 <div class="comment-main">
                     <strong th:text="${comment.user.fullName}">Tên người dùng</strong>
+                    <div class="comment-stars"
+                         th:if="${comment.rating != null}">
 
+    <span th:each="i : ${#numbers.sequence(1, comment.rating)}">
+        ⭐
+    </span>
+
+                    </div>
                     <p th:text="${comment.content}">
                         Nội dung bình luận
                     </p>

@@ -28,7 +28,7 @@ public class Booking {
 
     private Integer numberOfPeople;
     private Integer totalAmount;
-
+    private Boolean reviewed = false;
     @Column(length = 1000)
     private String note;
 

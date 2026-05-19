@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đánh giá nhà hàng</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+    <link rel="stylesheet" th:href="@{/css/restaurant.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<main class="review-page">
+    <div class="container">
+
+        <div class="review-card">
+
+            <div class="review-heading">
+                <h1>Đánh giá nhà hàng</h1>
+                <p>Chia sẻ trải nghiệm của bạn sau khi dùng bữa.</p>
+            </div>
+
+            <div class="review-restaurant">
+                <img th:src="@{'/uploads/restaurants/' + ${booking.restaurant.image}}"
+                     alt="Ảnh nhà hàng">
+
+                <div>
+                    <h2 th:text="${booking.restaurant.name}">Tên nhà hàng</h2>
+                    <p>
+                        <strong>Ngày đặt:</strong>
+                        <span th:text="${booking.bookingDate}"></span>
+                    </p>
+                    <p>
+                        <strong>Giờ:</strong>
+                        <span th:text="${booking.bookingTime}"></span>
+                    </p>
+                    <p>
+                        <strong>Tổng tiền:</strong>
+                        <span th:text="${booking.totalAmount != null ? #numbers.formatInteger(booking.totalAmount, 0, 'POINT') + 'đ' : '0đ'}"></span>
+                    </p>
+                </div>
+            </div>
+
+            <form th:action="@{'/bookings/' + ${booking.id} + '/review'}"
+                  method="post"
+                  class="review-form">
+
+                <label>Chọn số sao</label>
+
+                <div class="rating-select">
+                    <label>
+                        <input type="radio" name="rating" value="5" checked>
+                        <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating" value="4">
+                        <span>⭐ ⭐ ⭐ ⭐</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating" value="3">
+                        <span>⭐ ⭐ ⭐</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating" value="2">
+                        <span>⭐ ⭐</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating" value="1">
+                        <span>⭐</span>
+                    </label>
+                </div>
+
+                <label>Nội dung đánh giá</label>
+
+                <textarea name="content"
+                          rows="5"
+                          placeholder="Nhập cảm nhận của bạn về nhà hàng..."
+                          required></textarea>
+
+                <div class="review-actions">
+                    <a href="/customer/bookings" class="btn btn-outline">
+                        Quay lại
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Gửi đánh giá
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+
+</body>
+</html>

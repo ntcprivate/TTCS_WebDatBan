@@ -1317,3 +1317,8 @@
     width: 220px;
     min-width: 220px;
 }
+.booking-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

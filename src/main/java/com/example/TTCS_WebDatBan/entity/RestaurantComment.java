@@ -17,7 +17,11 @@ public class RestaurantComment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private Integer rating;
 
+    @ManyToOne
+    @JoinColumn(name = "booking_id")
+    private Booking booking;
     @Column(length = 1000, nullable = false)
     private String content;
 

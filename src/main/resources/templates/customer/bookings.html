@@ -52,11 +52,32 @@
                               th:text="${booking.status}">
                         </span>
                     </td>
-                    <td>
+                    <td class="booking-actions">
+
                         <a th:href="@{'/customer/bookings/' + ${booking.id}}"
                            class="btn btn-outline">
                             Xem chi tiết
                         </a>
+
+                        <form th:if="${booking.status == 'Chờ xác nhận'}"
+                              th:action="@{'/customer/bookings/' + ${booking.id} + '/cancel'}"
+                              method="post"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('Bạn có chắc muốn hủy đơn đặt bàn này không?')">
+                                Hủy
+                            </button>
+                        </form>
+
+                        <th:block th:if="${booking.status == 'Đã hoàn thành' and booking.reviewed != true}">
+                            <a th:href="@{'/bookings/' + ${booking.id} + '/review'}"
+                               class="btn btn-primary">
+                                Đánh giá
+                            </a>
+                        </th:block>
+
                     </td>
                 </tr>
 
